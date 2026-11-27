@@ -20,9 +20,10 @@
   var css = [
     '.pricing-block{margin-top:70px}',
     '.pricing-head{text-align:center;margin-bottom:34px}',
-    '.pricing-head h3{font-family:"Orbitron",sans-serif;color:#fff;font-size:1.3rem;margin-bottom:10px}',
-    '.pricing-head p{color:var(--grey);font-size:.94rem;max-width:620px;margin:0 auto}',
-    '.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px;max-width:1050px;margin:0 auto}',
+    '.pricing-head h3{font-family:"Orbitron",sans-serif;color:#fff;font-size:1.3rem;margin-bottom:12px}',
+    '.pricing-flag{display:inline-block;font-family:"Orbitron",sans-serif;font-size:.58rem;letter-spacing:2.5px;color:var(--orange);border:1px solid rgba(247,147,26,.45);background:rgba(247,147,26,.08);padding:5px 14px;border-radius:999px;margin-bottom:16px}',
+    '.pricing-head p{color:var(--grey);font-size:.94rem;max-width:640px;margin:0 auto}',
+    '.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;max-width:820px;margin:0 auto}',
     '.pricing-item{background:var(--card);border:1px solid #1f1f1f;border-radius:12px;padding:30px 28px;transition:.3s;display:flex;flex-direction:column}',
     '.pricing-item:hover{border-color:var(--orange);box-shadow:0 0 26px rgba(247,147,26,.16);transform:translateY(-4px)}',
     '.pricing-item .label{font-family:"Orbitron",sans-serif;font-size:.64rem;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin-bottom:16px}',
@@ -48,23 +49,18 @@
       detail: 'Each module delivered against an agreed scope &mdash; built, tested and handed over.'
     },
     {
-      label: 'Beyond scope',
+      label: 'Extra work &amp; annual maintenance',
       amount: '&#8377;5,000',
       unit: 'per hour',
-      detail: 'Changes and additions outside the agreed scope, billed by the hour against a signed estimate.'
-    },
-    {
-      label: 'Upkeep',
-      amount: 'Annual maintenance',
-      unit: 'billed yearly',
-      detail: 'Hosting support, dependency and security updates, and fixes &mdash; quoted per deployment once scope is known.'
+      detail: 'One rate for both: changes beyond the agreed scope, and annual maintenance &mdash; support, dependency and security updates, and fixes.'
     }
   ];
 
   var html = '<div class="pricing-block">' +
     '<div class="pricing-head">' +
       '<h3>What It Costs</h3>' +
-      '<p>A starting point, not a quote. Most engagements are scoped as a set of modules, so you can start with one and add the next when it earns its place.</p>' +
+      '<span class="pricing-flag">BASE PRICE</span>' +
+      '<p>Base pricing, and it moves with the requirement &mdash; scope, integrations and timelines all shift the number. Most engagements are built as a set of modules, so you can start with one and add the next when it earns its place.</p>' +
     '</div>' +
     '<div class="pricing-grid">';
 
@@ -78,7 +74,7 @@
   }
 
   html += '</div>' +
-    '<p class="pricing-note">All figures in INR and exclusive of taxes. Scope, timelines and the final number are agreed in writing before work starts &mdash; <a href="#contact">tell us what you need</a> and we will put a quote against it.</p>' +
+    '<p class="pricing-note">These are base prices and may be revised to suit the requirement. All figures in INR and exclusive of taxes. Scope, timelines and the final number are agreed in writing before work starts &mdash; <a href="#contact">tell us what you need</a> and we will put a quote against it.</p>' +
   '</div>';
 
   var wrap = document.createElement('div');
