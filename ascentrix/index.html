@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ascentrix &mdash; Cement ERP | Ascent Intelligent Technologies</title>
+  <meta name="description" content="An ERP for cement producers where every truck posts its own accounting. Weighbridge to dealer ledger on one record, a month-end close that mostly runs itself, and a GST cockpit across every registration. In development." />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #111111;
+      --orange: #f7931a;
+      --grey: #9a9a9a;
+      --light-grey: #d0d0d0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: white;
+      line-height: 1.6;
+      padding-top: 80px;
+      overflow-x: hidden;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 10%;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(247,147,26,0.2);
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--orange);
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--light-grey);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: var(--grey);
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    header {
+      padding: 60px 10% 40px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--orange);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      border: 1px solid rgba(247,147,26,0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, #f7931a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 20px auto;
+      color: var(--grey);
+      font-size: 1.15rem;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border: 2px solid var(--orange);
+      color: var(--orange);
+      text-decoration: none;
+      transition: 0.3s;
+      border-radius: 4px;
+      font-weight: 600;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--orange);
+      color: black;
+      box-shadow: 0 0 20px var(--orange);
+    }
+
+    .btn-solid {
+      background: var(--orange);
+      color: black;
+    }
+
+    .btn-solid:hover {
+      background: transparent;
+      color: var(--orange);
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 2rem;
+      color: var(--orange);
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--grey);
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #1f1f1f;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border: 1px solid var(--orange);
+      box-shadow: 0 0 25px rgba(247, 147, 26, 0.2);
+    }
+
+    .card h3 {
+      color: var(--orange);
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: var(--light-grey);
+      font-size: 0.95rem;
+    }
+
+    /* "Is this you?" checklist */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .fit-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid #1f1f1f;
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .fit-check {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(247,147,26,0.15);
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .fit-item h4 {
+      color: white;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .fit-item p {
+      color: var(--grey);
+      font-size: 0.9rem;
+    }
+
+    /* How it works steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+      counter-reset: step;
+    }
+
+    .step {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .step .num {
+      counter-increment: step;
+      width: 48px;
+      height: 48px;
+      line-height: 48px;
+      margin: 0 auto 18px;
+      border: 2px solid var(--orange);
+      border-radius: 50%;
+      color: var(--orange);
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+    }
+
+    .step .num::before {
+      content: counter(step);
+    }
+
+    .step h3 {
+      color: white;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .step p {
+      color: var(--grey);
+      font-size: 0.92rem;
+    }
+
+    .neon-line {
+      height: 2px;
+      width: 60%;
+      margin: 0 auto;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange),
+                  0 0 20px var(--orange),
+                  0 0 40px rgba(247,147,26,0.5);
+    }
+
+    .wa-cta {
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 34px;
+      background: #25D366;
+      color: #06281a;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .wa-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(37,211,102,0.6);
+    }
+
+    .wa-icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .wa-note {
+      text-align: center;
+      color: var(--grey);
+      font-size: 0.85rem;
+      margin-top: 18px;
+    }
+
+    .contact-direct {
+      max-width: 600px;
+      margin: 34px auto 0;
+      padding-top: 26px;
+      border-top: 1px solid #222;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 36px;
+    }
+
+    .contact-direct a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--grey);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .contact-direct a:hover {
+      color: var(--orange);
+      text-shadow: 0 0 10px rgba(247,147,26,0.6);
+    }
+
+    .contact-direct svg {
+      width: 17px;
+      height: 17px;
+      fill: var(--orange);
+      flex-shrink: 0;
+    }
+
+    @media(max-width:600px){
+      .wa-btn { width: 100%; }
+    }
+
+    footer {
+      padding: 40px 10%;
+      text-align: center;
+      border-top: 1px solid #222;
+      color: var(--grey);
+    }
+
+    .socials a {
+      margin: 0 10px;
+      color: var(--grey);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color: var(--orange);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--grey);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: var(--orange);
+    }
+
+    @media(max-width:768px){
+      h1 { font-size: 2rem; }
+      .nav-links a { margin-left: 14px; font-size: 0.85rem; }
+      section { padding: 60px 6%; }
+      .hero-shot { padding: 0 6% 50px; }
+    }
+    /* Product screenshots */
+    .shot {
+      max-width: 1080px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(247,147,26,0.25);
+      background: #141414;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.75), 0 0 50px rgba(247,147,26,0.06);
+    }
+
+    .shot-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 16px;
+      background: #1a1a1a;
+      border-bottom: 1px solid #262626;
+    }
+
+    .shot-bar i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #333;
+      display: block;
+    }
+
+    .shot-bar i:nth-child(1) { background: #ff5f57; }
+    .shot-bar i:nth-child(2) { background: #febc2e; }
+    .shot-bar i:nth-child(3) { background: #28c840; }
+
+    .shot-bar span {
+      margin-left: 10px;
+      color: #6a6a6a;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    .shot img {
+      width: 100%;
+      display: block;
+    }
+
+    .shot figcaption {
+      padding: 14px 22px;
+      color: var(--grey);
+      font-size: 0.88rem;
+      border-top: 1px solid #1f1f1f;
+      text-align: center;
+    }
+
+    .hero-shot {
+      padding: 0 10% 70px;
+    }
+
+    /* Screenshot slideshow */
+    .slider {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .slider-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(247,147,26,0.25);
+      background: #141414;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.75), 0 0 50px rgba(247,147,26,0.06);
+    }
+
+    .slider-viewport {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+
+    .slider-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(247,147,26,0.45);
+      background: rgba(10,10,10,0.72);
+      color: var(--orange);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s;
+      backdrop-filter: blur(6px);
+      z-index: 3;
+      padding: 0;
+    }
+
+    .slider-nav:hover,
+    .slider-nav:focus-visible {
+      background: var(--orange);
+      color: #000;
+      outline: none;
+      box-shadow: 0 0 18px rgba(247,147,26,0.55);
+    }
+
+    .slider-nav.prev { left: 14px; }
+    .slider-nav.next { right: 14px; }
+
+    .slider-caption {
+      text-align: center;
+      color: var(--grey);
+      font-size: 0.95rem;
+      max-width: 760px;
+      margin: 24px auto 0;
+      min-height: 3em;
+    }
+
+    .slider-caption b {
+      color: white;
+      font-weight: 600;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .slider-dots button {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: #333;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .slider-dots button:hover { background: #555; }
+
+    .slider-dots button[aria-current="true"] {
+      background: var(--orange);
+      width: 26px;
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(247,147,26,0.6);
+    }
+
+    @media(max-width:600px){
+      .slider-nav { width: 36px; height: 36px; font-size: 1.05rem; }
+      .slider-nav.prev { left: 8px; }
+      .slider-nav.next { right: 8px; }
+      .slider-caption { font-size: 0.88rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slider-track { transition: none; }
+    }
+
+    .wip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(247,147,26,0.1);
+      border: 1px solid rgba(247,147,26,0.45);
+      color: var(--orange);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .wip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+      animation: wip-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes wip-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wip-dot { animation: none; }
+    }
+
+    .agent-card {
+      background: var(--card);
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 32px;
+      transition: 0.3s;
+    }
+
+    .agent-card:hover {
+      border-color: var(--orange);
+      box-shadow: 0 0 28px rgba(247,147,26,0.15);
+      transform: translateY(-4px);
+    }
+
+    .agent-card .who {
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .agent-card .role {
+      color: var(--orange);
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .agent-card p {
+      color: var(--grey);
+      font-size: 0.94rem;
+    }
+
+    .agent-card ul {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .agent-card li {
+      color: var(--light-grey);
+      font-size: 0.9rem;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .agent-card li::before {
+      content: "\2192";
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+    }
+
+    .rails {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .rail {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid #1f1f1f;
+      border-left: 3px solid var(--orange);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+
+    .rail strong {
+      color: white;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.97rem;
+    }
+
+    .rail span {
+      color: var(--grey);
+      font-size: 0.89rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<nav class="navbar">
+  <a href="../" class="logo">ASCENT <span>| Ascentrix</span></a>
+  <div class="nav-links">
+    <a href="#problem">The Problem</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Early Access</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wip-badge"><span class="wip-dot"></span>IN DEVELOPMENT</div>
+  <h1>The Cement ERP Where Every Truck Posts Its Own Accounting</h1>
+  <div class="hero">
+    <p>
+      A loaded truck leaves the gate and thirteen things have to happen: weighbridge, packer, invoice,
+      IRN, e-way bill, transit, ePOD, freight bill, dealer ledger. In most plants those live in six
+      systems and get reconciled days later. Here they are one chain, and the CFO, the plant head and
+      the sales head are looking at the same number at the same time.
+    </p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-solid">Get Early Access</a>
+      <a href="#features" class="btn">See What It Does</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero-shot">
+  <div class="slider" id="exSlider">
+    <div class="slider-frame">
+      <div class="shot-bar"><i></i><i></i><i></i><span id="exSliderBar">Command centre &mdash; dispatch, cash and margin on one screen</span></div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="exSliderTrack">
+          <figure class="slide">
+            <img src="../assets/shots/erp-command.jpg" alt="The command centre showing tonnes dispatched today, trucks out, collections, cash and headroom, realisation and EBITDA per tonne, above a live plant-to-ledger pipeline counting trucks at each of seven stages." />
+          </figure>
+          <figure class="slide">
+            <img src="../assets/shots/erp-trace.jpg" alt="The plant-to-ledger trace following a single truck through thirteen completed steps from a WhatsApp order and credit check through the gate camera, weighbridge, packer and invoice, beside a panel showing exactly what that one truck earned after freight, scheme and cash cost." loading="lazy" />
+          </figure>
+          <figure class="slide">
+            <img src="../assets/shots/erp-close.jpg" alt="The month-end close screen showing the books closed on working day four instead of nine, a thirty-task checklist fully signed off with twenty-five run by the system, and a chart of days-to-close falling month by month." loading="lazy" />
+          </figure>
+          <figure class="slide">
+            <img src="../assets/shots/erp-gst.jpg" alt="The GST cockpit showing five registrations across four states on one screen, with output tax, input credit claimed, cash due, e-invoices generated today and input credit at risk, above a return board tracking every form per registration." loading="lazy" />
+          </figure>
+          <figure class="slide">
+            <img src="../assets/shots/erp-dealers.jpg" alt="The dealers screen listing the dealer network with outstanding balances, credit limits and ageing." loading="lazy" />
+          </figure>
+        </div>
+      </div>
+      <button class="slider-nav prev" id="exSliderPrev" type="button" aria-label="Previous screen">&#8249;</button>
+      <button class="slider-nav next" id="exSliderNext" type="button" aria-label="Next screen">&#8250;</button>
+    </div>
+    <p class="slider-caption" id="exSliderCaption" aria-live="polite"></p>
+    <div class="slider-dots" id="exSliderDots"></div>
+  </div>
+</div>
+
+<div class="neon-line"></div>
+
+<section id="problem">
+  <h2 class="section-title">Where the Day Actually Goes</h2>
+  <p class="section-sub">Not in running the plant &mdash; in reassembling what the plant already did, from systems that never spoke to each other.</p>
+  <div class="rails">
+    <div class="rail"><div><strong>The picture arrives a day late</strong><span>Dispatch, cash and margin get assembled by hand from Tally, weighbridge printouts, the plant control system and WhatsApp messages &mdash; usually the next morning.</span></div></div>
+    <div class="rail"><div><strong>Thirteen steps live in six places</strong><span>The weighbridge PC, a packer register, Tally, the GST portal, the transporter's bill and the dealer's ledger. Reconciling them is where dispatch errors, freight overpayments and dealer disputes come from.</span></div></div>
+    <div class="rail"><div><strong>Closing the books takes nine days</strong><span>Accruals, stock valuation and GST get worked out in spreadsheets after the month ends, so the finance team spends its first fortnight typing journals.</span></div></div>
+    <div class="rail"><div><strong>Five registrations, five logins</strong><span>With GSTINs across several states, the tax team downloads GSTR-2B into Excel and matches it to the purchase register in the last few days before the 20th.</span></div></div>
+    <div class="rail"><div><strong>Margin is a month-end discovery</strong><span>Nobody knows what a specific truck earned until the books close &mdash; by which time the next thousand have already gone out.</span></div></div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<section id="features">
+  <h2 class="section-title">What's In It</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Plant-to-Ledger Trace</h3>
+      <p>One truck, one record. Every step &mdash; gate camera, weighbridge, packer, invoice, IRN, e-way bill, transit, ePOD, freight bill, dealer ledger &mdash; signed by the device or person that created it.</p>
+    </div>
+    <div class="card">
+      <h3>Margin Per Truck</h3>
+      <p>Sales value, freight, scheme accrual and cash cost resolved the moment the truck leaves the gate, so contribution per tonne is known then, not at month-end.</p>
+    </div>
+    <div class="card">
+      <h3>A Close That Runs Itself</h3>
+      <p>Most of the close has already happened by the time the month ends, because every truck, GRN and bank line posted itself. The team spends its days on judgement, not journals.</p>
+    </div>
+    <div class="card">
+      <h3>GST Cockpit</h3>
+      <p>Every registration on one screen &mdash; returns, e-invoices, e-way bills, input credit and reverse charge &mdash; drafted from the books so the team reviews exceptions instead of building returns.</p>
+    </div>
+    <div class="card">
+      <h3>Weighbridge &amp; Gate</h3>
+      <p>Tare and gross read straight off the indicator with a camera snapshot. Nobody types a weight, so bag stock and tonnage reconcile themselves.</p>
+    </div>
+    <div class="card">
+      <h3>Dealers, Credit &amp; Schemes</h3>
+      <p>Receivables by ageing and over-limit, credit checked before a truck is released, and scheme accruals costed into the invoice rather than argued about later.</p>
+    </div>
+    <div class="card">
+      <h3>Freight &amp; Transporters</h3>
+      <p>Freight billed against the trip that actually happened, matched to ePOD and GPS, so overpayments surface before they are paid.</p>
+    </div>
+    <div class="card">
+      <h3>Treasury &amp; Lenders</h3>
+      <p>Cash, drawing power and headroom tracked live, with the lender MIS falling out of the same postings the books are closed on.</p>
+    </div>
+    <div class="card">
+      <h3>Rules Engine &amp; Audit Trail</h3>
+      <p>Controls enforced where the entry is made, and every posting attributable &mdash; who or what created it, and from which device.</p>
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<section id="contact">
+  <h2 class="section-title">Run Your Plant On It</h2>
+  <p class="section-sub">Still being built, which is the right time to shape it around how your plant actually dispatches. Tell us about your lines, your registrations and your dealer network, and we'll show you where it stands.</p>
+  <div class="wa-cta">
+    <a class="wa-btn"
+       href="https://wa.me/918978451689?text=Hi%2C%20I%27m%20interested%20in%20Ascentrix%2C%20the%20cement%20ERP"
+       target="_blank"
+       rel="noopener noreferrer">
+      <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Talk To Us on WhatsApp
+    </a>
+    <p class="wa-note">Opens WhatsApp with your message ready to send &middot; +91 89784 51689</p>
+  </div>
+</section>
+
+<footer>
+  <div class="socials">
+    <a href="https://www.linkedin.com/company/ascent-intelligent-technologies/" target="_blank">LinkedIn</a>
+    <a href="https://twitter.com/ascent_itech" target="_blank">Twitter</a>
+    <a href="https://www.facebook.com/profile.php?id=100092373452693" target="_blank">Facebook</a>
+    <a href="https://www.youtube.com/channel/UCAkYSzBZleaBLz8dCuyjIsA" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/ascent_itech/" target="_blank">Instagram</a>
+  </div>
+  <p class="credit">Screens shown are from a working demo running on generated data.</p>
+  <p>&copy; 2026 Ascent Intelligent Technologies. All Rights Reserved.</p>
+  <a href="../" class="back-link">&larr; Back to Ascent Intelligent Technologies</a>
+</footer>
+
+<script>
+(function () {
+  var slides = [
+    { bar: 'Command centre — dispatch, cash and margin on one screen',
+      cap: '<b>Command centre.</b> Tonnes out, trucks moving, collections, cash headroom, realisation and EBITDA per tonne — every number a live posting, not a number someone typed in this morning.' },
+    { bar: 'Plant-to-ledger trace — one truck, thirteen steps',
+      cap: '<b>Plant-to-ledger.</b> Follow a single truck from the WhatsApp order and credit check to the dealer ledger, and see exactly what it earned after freight, scheme and cash cost.' },
+    { bar: 'Month-end close — four days instead of nine',
+      cap: '<b>Month-end close.</b> Thirty tasks, twenty-five of them run by the system. Most of the close has already happened by the time the month ends.' },
+    { bar: 'GST cockpit — every registration, one screen',
+      cap: '<b>GST cockpit.</b> Returns, e-invoices, e-way bills, input credit and reverse charge across all registrations, drafted from the same postings as the books.' },
+    { bar: 'Dealers — receivables, credit and ageing',
+      cap: '<b>Dealers.</b> Who owes what, who is over limit, and which dispatch to hold — checked before the truck is released, not after.' }
+  ];
+
+  var track = document.getElementById('exSliderTrack');
+  var bar = document.getElementById('exSliderBar');
+  var caption = document.getElementById('exSliderCaption');
+  var dotsBox = document.getElementById('exSliderDots');
+  var root = document.getElementById('exSlider');
+  if (!track || !bar || !caption || !dotsBox || !root) return;
+
+  var count = track.children.length, index = 0, timer = null, DELAY = 6000;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots = [];
+  for (var i = 0; i < count; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Show screen ' + (n + 1) + ' of ' + count);
+      b.addEventListener('click', function () { go(n); restart(); });
+      dotsBox.appendChild(b); dots.push(b);
+    })(i);
+  }
+  function go(n) {
+    index = (n + count) % count;
+    track.style.transform = 'translateX(' + (-index * 100) + '%)';
+    var s = slides[index] || { bar: '', cap: '' };
+    bar.innerHTML = s.bar; caption.innerHTML = s.cap;
+    for (var i = 0; i < dots.length; i++) dots[i].setAttribute('aria-current', i === index ? 'true' : 'false');
+  }
+  function next() { go(index + 1); }
+  function prev() { go(index - 1); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() { if (!reduced && !timer) timer = setInterval(next, DELAY); }
+  function restart() { stop(); start(); }
+  document.getElementById('exSliderNext').addEventListener('click', function () { next(); restart(); });
+  document.getElementById('exSliderPrev').addEventListener('click', function () { prev(); restart(); });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', start);
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { next(); restart(); }
+    if (e.key === 'ArrowLeft') { prev(); restart(); }
+  });
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+    x0 = null; start();
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  go(0); start();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 60 }, color: { value: "#f7931a" }, shape: { type: "circle" },
+    opacity: { value: 0.3 }, size: { value: 2 },
+    line_linked: { enable: true, distance: 150, color: "#f7931a", opacity: 0.2, width: 1 },
+    move: { enable: true, speed: 1 }
+  }
+});
+</script>
+
+</body>
+</html>

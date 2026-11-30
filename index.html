@@ -388,6 +388,75 @@
       font-size: 0.92rem;
     }
 
+    .product-card.wip .product-thumb.chips {
+      padding-top: 52px;
+    }
+
+    .product-card.no-link {
+      cursor: default;
+    }
+
+    .product-card.no-link:hover {
+      transform: none;
+      border-color: #1f1f1f;
+      box-shadow: none;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: 26px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .work-item {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 30px 28px;
+      text-decoration: none;
+      color: inherit;
+      transition: 0.3s;
+    }
+
+    a.work-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange);
+      box-shadow: 0 0 25px rgba(247, 147, 26, 0.16);
+    }
+
+    .work-item h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 7px;
+    }
+
+    .work-kind {
+      flex: none;
+      color: var(--orange);
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .work-item p {
+      color: var(--grey);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .work-link {
+      margin-top: 18px;
+      color: var(--orange);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
     .clients-note {
       text-align: center;
       color: var(--grey);
@@ -518,6 +587,7 @@
     <a href="#services">Services</a>
     <a href="#products">Products</a>
     <a href="#projects">Projects</a>
+    <a href="#work">Work</a>
     <a href="#clients">Clients</a>
     <a href="#contact">Contact</a>
   </div>
@@ -595,6 +665,60 @@
       </div>
     </a>
 
+    <a class="product-card" href="ascentalk/">
+      <div class="product-thumb">
+        <img src="assets/shots/talk-oversight.jpg" alt="A live oversight console showing client conversations arriving across WhatsApp, email, phone and Instagram." loading="lazy" />
+      </div>
+      <div class="product-body">
+        <span class="tag">Agency Comms</span>
+        <h3>AscenTalk</h3>
+        <p>Every client conversation and all internal team chat in one place, for marketing agencies. Seven channels in one inbox, a client record above the contacts, and a live console showing a manager the whole floor.</p>
+        <span class="product-link">Explore AscenTalk &rarr;</span>
+      </div>
+    </a>
+
+    <a class="product-card wip" href="ascentrix/">
+      <div class="product-thumb">
+        <img src="assets/shots/erp-command.jpg" alt="A cement ERP command centre showing dispatch tonnage, collections, cash headroom and margin per tonne." loading="lazy" />
+      </div>
+      <div class="product-body">
+        <span class="tag">Manufacturing ERP</span>
+        <h3>Ascentrix</h3>
+        <p>An ERP for cement producers where every truck posts its own accounting &mdash; weighbridge to dealer ledger on one record, a month-end close that mostly runs itself, and GST across every registration.</p>
+        <span class="product-link">See Ascentrix &rarr;</span>
+      </div>
+    </a>
+
+    <div class="product-card wip no-link">
+      <div class="product-thumb chips">
+        <span class="chip">Event planned on mobile</span>
+        <span class="chip">Package picked &mdash; price updates live</span>
+        <span class="chip">3D preview rendered</span>
+        <span class="chip">Request sent to organiser</span>
+        <span class="chip">Checklist &amp; RSVPs running</span>
+      </div>
+      <div class="product-body">
+        <span class="tag">Events</span>
+        <h3>Ascend Events</h3>
+        <p>Booking and management for ceremonial and celebration decor businesses. A host plans on their phone and watches a transparent price move as they opt in and out; the organiser runs catalog, bookings, checklists, invitations and RSVPs behind it.</p>
+      </div>
+    </div>
+
+    <div class="product-card wip no-link">
+      <div class="product-thumb chips">
+        <span class="chip">Answer submitted</span>
+        <span class="chip">Scored against the rubric</span>
+        <span class="chip">Knowledge gap: 2 points missed</span>
+        <span class="chip">Skill gap: structure</span>
+        <span class="chip">Teacher notified &middot; parent sees progress</span>
+      </div>
+      <div class="product-body">
+        <span class="tag">EdTech</span>
+        <h3>Learning Module</h3>
+        <p>A mobile-first, multilingual learning platform for UPSC aspirants. A local language model scores written answers against a rubric and explains what the learner is missing &mdash; in knowledge and in skill &mdash; with teachers authoring and parents watching progress.</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -637,6 +761,32 @@
       <h3>AI-Powered CCTV &mdash; Ask the Video</h3>
       <p>Next-generation CCTV with natural-language video intelligence. Ask your footage questions like &ldquo;who entered the loading bay after 9 PM?&rdquo; and get instant, searchable answers.</p>
     </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<section id="work">
+  <h2 class="section-title">Recent Work</h2>
+  <p class="section-sub">Custom builds delivered over the last few months, alongside the products.</p>
+  <div class="work-grid">
+    <div class="work-item">
+      <h3>Freshly Produce</h3>
+      <p class="work-kind">Mobile app &middot; admin &middot; API</p>
+      <p>Premium egg delivery, end to end: a Flutter customer app for iOS, Android and web, a Next.js admin dashboard, and a NestJS API on PostgreSQL running in Azure.</p>
+    </div>
+    <a class="work-item" href="https://gslconventionkhammam.vercel.app" target="_blank" rel="noopener noreferrer">
+      <h3>GSL Convention, Khammam</h3>
+      <p class="work-kind">Website &middot; live</p>
+      <p>The largest convention centre in Khammam &mdash; two halls, a landscaped lawn, 16 rooms and parking for events from 200 to 10,000 guests. Built to turn enquiries into site visits.</p>
+      <span class="work-link">Visit the site &rarr;</span>
+    </a>
+    <a class="work-item" href="https://www.latecheckoutclub.in/" target="_blank" rel="noopener noreferrer">
+      <h3>Late Checkout</h3>
+      <p class="work-kind">Website &middot; live</p>
+      <p>A Hyderabad events and culture studio curating ticketed, premium experiences &mdash; pop-ups, chef's tables, workshops and drops.</p>
+      <span class="work-link">Visit the site &rarr;</span>
+    </a>
   </div>
 </section>
 

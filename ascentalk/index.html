@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AscenTalk &mdash; Client Conversations &amp; Team Chat for Agencies | Ascent Intelligent Technologies</title>
+  <meta name="description" content="One place for every client conversation and all internal team chat, built for marketing agencies. WhatsApp, email, phone, Instagram, Messenger, Telegram and website chat in one inbox, with a client record above contacts and a live oversight console." />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #111111;
+      --orange: #f7931a;
+      --grey: #9a9a9a;
+      --light-grey: #d0d0d0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: white;
+      line-height: 1.6;
+      padding-top: 80px;
+      overflow-x: hidden;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 10%;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(247,147,26,0.2);
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--orange);
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--light-grey);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: var(--grey);
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    header {
+      padding: 60px 10% 40px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--orange);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      border: 1px solid rgba(247,147,26,0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, #f7931a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 20px auto;
+      color: var(--grey);
+      font-size: 1.15rem;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border: 2px solid var(--orange);
+      color: var(--orange);
+      text-decoration: none;
+      transition: 0.3s;
+      border-radius: 4px;
+      font-weight: 600;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--orange);
+      color: black;
+      box-shadow: 0 0 20px var(--orange);
+    }
+
+    .btn-solid {
+      background: var(--orange);
+      color: black;
+    }
+
+    .btn-solid:hover {
+      background: transparent;
+      color: var(--orange);
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 2rem;
+      color: var(--orange);
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--grey);
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #1f1f1f;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border: 1px solid var(--orange);
+      box-shadow: 0 0 25px rgba(247, 147, 26, 0.2);
+    }
+
+    .card h3 {
+      color: var(--orange);
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: var(--light-grey);
+      font-size: 0.95rem;
+    }
+
+    /* "Is this you?" checklist */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .fit-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid #1f1f1f;
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .fit-check {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(247,147,26,0.15);
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .fit-item h4 {
+      color: white;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .fit-item p {
+      color: var(--grey);
+      font-size: 0.9rem;
+    }
+
+    /* How it works steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+      counter-reset: step;
+    }
+
+    .step {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .step .num {
+      counter-increment: step;
+      width: 48px;
+      height: 48px;
+      line-height: 48px;
+      margin: 0 auto 18px;
+      border: 2px solid var(--orange);
+      border-radius: 50%;
+      color: var(--orange);
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+    }
+
+    .step .num::before {
+      content: counter(step);
+    }
+
+    .step h3 {
+      color: white;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .step p {
+      color: var(--grey);
+      font-size: 0.92rem;
+    }
+
+    .neon-line {
+      height: 2px;
+      width: 60%;
+      margin: 0 auto;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange),
+                  0 0 20px var(--orange),
+                  0 0 40px rgba(247,147,26,0.5);
+    }
+
+    .wa-cta {
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 34px;
+      background: #25D366;
+      color: #06281a;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .wa-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(37,211,102,0.6);
+    }
+
+    .wa-icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .wa-note {
+      text-align: center;
+      color: var(--grey);
+      font-size: 0.85rem;
+      margin-top: 18px;
+    }
+
+    .contact-direct {
+      max-width: 600px;
+      margin: 34px auto 0;
+      padding-top: 26px;
+      border-top: 1px solid #222;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 36px;
+    }
+
+    .contact-direct a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--grey);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .contact-direct a:hover {
+      color: var(--orange);
+      text-shadow: 0 0 10px rgba(247,147,26,0.6);
+    }
+
+    .contact-direct svg {
+      width: 17px;
+      height: 17px;
+      fill: var(--orange);
+      flex-shrink: 0;
+    }
+
+    @media(max-width:600px){
+      .wa-btn { width: 100%; }
+    }
+
+    footer {
+      padding: 40px 10%;
+      text-align: center;
+      border-top: 1px solid #222;
+      color: var(--grey);
+    }
+
+    .socials a {
+      margin: 0 10px;
+      color: var(--grey);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color: var(--orange);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--grey);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: var(--orange);
+    }
+
+    @media(max-width:768px){
+      h1 { font-size: 2rem; }
+      .nav-links a { margin-left: 14px; font-size: 0.85rem; }
+      section { padding: 60px 6%; }
+      .hero-shot { padding: 0 6% 50px; }
+    }
+    /* Product screenshots */
+    .shot {
+      max-width: 1080px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(247,147,26,0.25);
+      background: #141414;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.75), 0 0 50px rgba(247,147,26,0.06);
+    }
+
+    .shot-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 16px;
+      background: #1a1a1a;
+      border-bottom: 1px solid #262626;
+    }
+
+    .shot-bar i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #333;
+      display: block;
+    }
+
+    .shot-bar i:nth-child(1) { background: #ff5f57; }
+    .shot-bar i:nth-child(2) { background: #febc2e; }
+    .shot-bar i:nth-child(3) { background: #28c840; }
+
+    .shot-bar span {
+      margin-left: 10px;
+      color: #6a6a6a;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    .shot img {
+      width: 100%;
+      display: block;
+    }
+
+    .shot figcaption {
+      padding: 14px 22px;
+      color: var(--grey);
+      font-size: 0.88rem;
+      border-top: 1px solid #1f1f1f;
+      text-align: center;
+    }
+
+    .hero-shot {
+      padding: 0 10% 70px;
+    }
+
+    /* Screenshot slideshow */
+    .slider {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .slider-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(247,147,26,0.25);
+      background: #141414;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.75), 0 0 50px rgba(247,147,26,0.06);
+    }
+
+    .slider-viewport {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+
+    .slider-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(247,147,26,0.45);
+      background: rgba(10,10,10,0.72);
+      color: var(--orange);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s;
+      backdrop-filter: blur(6px);
+      z-index: 3;
+      padding: 0;
+    }
+
+    .slider-nav:hover,
+    .slider-nav:focus-visible {
+      background: var(--orange);
+      color: #000;
+      outline: none;
+      box-shadow: 0 0 18px rgba(247,147,26,0.55);
+    }
+
+    .slider-nav.prev { left: 14px; }
+    .slider-nav.next { right: 14px; }
+
+    .slider-caption {
+      text-align: center;
+      color: var(--grey);
+      font-size: 0.95rem;
+      max-width: 760px;
+      margin: 24px auto 0;
+      min-height: 3em;
+    }
+
+    .slider-caption b {
+      color: white;
+      font-weight: 600;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .slider-dots button {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: #333;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .slider-dots button:hover { background: #555; }
+
+    .slider-dots button[aria-current="true"] {
+      background: var(--orange);
+      width: 26px;
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(247,147,26,0.6);
+    }
+
+    @media(max-width:600px){
+      .slider-nav { width: 36px; height: 36px; font-size: 1.05rem; }
+      .slider-nav.prev { left: 8px; }
+      .slider-nav.next { right: 8px; }
+      .slider-caption { font-size: 0.88rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slider-track { transition: none; }
+    }
+
+    .wip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(247,147,26,0.1);
+      border: 1px solid rgba(247,147,26,0.45);
+      color: var(--orange);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .wip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+      animation: wip-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes wip-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wip-dot { animation: none; }
+    }
+
+    .agent-card {
+      background: var(--card);
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 32px;
+      transition: 0.3s;
+    }
+
+    .agent-card:hover {
+      border-color: var(--orange);
+      box-shadow: 0 0 28px rgba(247,147,26,0.15);
+      transform: translateY(-4px);
+    }
+
+    .agent-card .who {
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .agent-card .role {
+      color: var(--orange);
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .agent-card p {
+      color: var(--grey);
+      font-size: 0.94rem;
+    }
+
+    .agent-card ul {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .agent-card li {
+      color: var(--light-grey);
+      font-size: 0.9rem;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .agent-card li::before {
+      content: "\2192";
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+    }
+
+    .rails {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .rail {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid #1f1f1f;
+      border-left: 3px solid var(--orange);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+
+    .rail strong {
+      color: white;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.97rem;
+    }
+
+    .rail span {
+      color: var(--grey);
+      font-size: 0.89rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<nav class="navbar">
+  <a href="../" class="logo">ASCENT <span>| AscenTalk</span></a>
+  <div class="nav-links">
+    <a href="#fit">Who It's For</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Book a Walkthrough</a>
+  </div>
+</nav>
+
+<header>
+  <div class="eyebrow">BUILT BY ASCENT INTELLIGENT TECHNOLOGIES</div>
+  <h1>Every Client Conversation. Every Team Chat. One Place.</h1>
+  <div class="hero">
+    <p>
+      Your clients reach you on WhatsApp, email, phone, Instagram, Messenger, Telegram and your website.
+      Your team talks in channels, DMs and threads. Today those live in different apps, and nobody can
+      answer &ldquo;what is waiting on us right now?&rdquo; AscenTalk puts both halves on one screen &mdash;
+      with a client record above the contacts and a manager console watching the whole floor.
+    </p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-solid">Book a Walkthrough</a>
+      <a href="#features" class="btn">See What It Does</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero-shot">
+  <div class="slider" id="tkSlider">
+    <div class="slider-frame">
+      <div class="shot-bar"><i></i><i></i><i></i><span id="tkSliderBar">Oversight &mdash; the whole agency, live</span></div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="tkSliderTrack">
+          <figure class="slide">
+            <img src="../assets/shots/talk-oversight.jpg" alt="The oversight console showing counts for open, unassigned, clients waiting, resolved today, client messages, replies, calls and team messages, above a live activity feed mixing website chat, WhatsApp, phone, email and Instagram events." />
+          </figure>
+          <figure class="slide">
+            <img src="../assets/shots/talk-conversation.jpg" alt="A client conversation open beside the inbox list, showing a call recording in the thread, waiting timers and labels on each conversation, and a right-hand panel with the contact, the client they belong to, assignee, team, priority and how long the client has been waiting." loading="lazy" />
+          </figure>
+          <figure class="slide">
+            <img src="../assets/shots/talk-chat.jpg" alt="Internal team chat with channels, client channels and direct messages on the left, and a channel thread with mentions, replies, emoji reactions, a linked document and an attached image." loading="lazy" />
+          </figure>
+          <figure class="slide">
+            <img src="../assets/shots/talk-clients.jpg" alt="The clients screen listing each brand the agency serves as a card with its industry, status tags, number of open conversations, the account manager and when it was last active." loading="lazy" />
+          </figure>
+          <figure class="slide">
+            <img src="../assets/shots/talk-reports.jpg" alt="Reports showing conversations opened, median first response, median time to resolve and open right now, with charts for opened versus resolved and client messages versus replies, and a per-channel breakdown table." loading="lazy" />
+          </figure>
+        </div>
+      </div>
+      <button class="slider-nav prev" id="tkSliderPrev" type="button" aria-label="Previous screen">&#8249;</button>
+      <button class="slider-nav next" id="tkSliderNext" type="button" aria-label="Next screen">&#8250;</button>
+    </div>
+    <p class="slider-caption" id="tkSliderCaption" aria-live="polite"></p>
+    <div class="slider-dots" id="tkSliderDots"></div>
+  </div>
+</div>
+
+<div class="neon-line"></div>
+
+<section id="fit">
+  <h2 class="section-title">Is This You?</h2>
+  <p class="section-sub">Built for marketing and creative agencies running several brands at once, where the client conversation and the internal one are never more than a message apart.</p>
+  <div class="fit-grid">
+    <div class="fit-item">
+      <div class="fit-check">&check;</div>
+      <div>
+        <h4>Clients message you everywhere</h4>
+        <p>A WhatsApp group here, an email thread there, a DM on Instagram, a call nobody logged. The account manager holds it together from memory.</p>
+      </div>
+    </div>
+    <div class="fit-item">
+      <div class="fit-check">&check;</div>
+      <div>
+        <h4>Your tools don't know what a client is</h4>
+        <p>Generic inboxes track contacts, not brands. Nobody can open &ldquo;this client&rdquo; and see every person, conversation, call and file behind it.</p>
+      </div>
+    </div>
+    <div class="fit-item">
+      <div class="fit-check">&check;</div>
+      <div>
+        <h4>Team chat lives in another app</h4>
+        <p>The client asks in one window, the team discusses in another, and the answer gets copy-pasted between them &mdash; losing the thread both ways.</p>
+      </div>
+    </div>
+    <div class="fit-item">
+      <div class="fit-check">&check;</div>
+      <div>
+        <h4>Managers find out late</h4>
+        <p>You learn a client has been waiting four hours when they call the founder, not when the clock started.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<section id="features">
+  <h2 class="section-title">What's In It</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Seven Channels, One Inbox</h3>
+      <p>WhatsApp including groups, email, phone, website chat, Telegram, Instagram and Messenger land in the same thread list, with a reply clock on each one.</p>
+    </div>
+    <div class="card">
+      <h3>A Client Above the Contact</h3>
+      <p>Every brand you serve is a record of its own &mdash; its people, conversations, calls, files and account manager &mdash; instead of a loose pile of contacts.</p>
+    </div>
+    <div class="card">
+      <h3>Real Team Chat</h3>
+      <p>Channels, per-client channels, DMs and threads with mentions, reactions and file sharing. Internal, and never visible to the client.</p>
+    </div>
+    <div class="card">
+      <h3>Live Oversight Console</h3>
+      <p>Everything happening across the agency as it happens, filterable by channel and by event type, with who is waiting and who is unassigned called out.</p>
+    </div>
+    <div class="card">
+      <h3>Calling Built In</h3>
+      <p>Inbound and outbound calls attached to the conversation they belong to, recordings included, instead of living on someone's personal phone.</p>
+    </div>
+    <div class="card">
+      <h3>Assignment &amp; Priority</h3>
+      <p>Assignee, team, priority and labels on every conversation, so the question &ldquo;whose is this?&rdquo; has an answer on the screen.</p>
+    </div>
+    <div class="card">
+      <h3>Scoped Guest Access</h3>
+      <p>Freelancers and outside collaborators see only the channels they were added to, and client conversations only when someone brings them in.</p>
+    </div>
+    <div class="card">
+      <h3>Response-Time Reports</h3>
+      <p>Median first response, time to resolve and volumes, broken down by channel, client, person, team or inbox over any window.</p>
+    </div>
+    <div class="card">
+      <h3>Roles That Match an Agency</h3>
+      <p>Owner, admin, manager, account manager, team member and guest &mdash; each seeing the slice of the floor that is actually theirs.</p>
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<section id="contact">
+  <h2 class="section-title">See It With Your Own Accounts</h2>
+  <p class="section-sub">Send us a message and we'll walk you through it from each seat &mdash; the account manager working a brand, and the manager watching the whole floor.</p>
+  <div class="wa-cta">
+    <a class="wa-btn"
+       href="https://wa.me/918978451689?text=Hi%2C%20I%27d%20like%20a%20walkthrough%20of%20AscenTalk"
+       target="_blank"
+       rel="noopener noreferrer">
+      <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Chat With Us on WhatsApp
+    </a>
+    <p class="wa-note">Opens WhatsApp with your message ready to send &middot; +91 89784 51689</p>
+  </div>
+</section>
+
+<footer>
+  <div class="socials">
+    <a href="https://www.linkedin.com/company/ascent-intelligent-technologies/" target="_blank">LinkedIn</a>
+    <a href="https://twitter.com/ascent_itech" target="_blank">Twitter</a>
+    <a href="https://www.facebook.com/profile.php?id=100092373452693" target="_blank">Facebook</a>
+    <a href="https://www.youtube.com/channel/UCAkYSzBZleaBLz8dCuyjIsA" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/ascent_itech/" target="_blank">Instagram</a>
+  </div>
+  <p>&copy; 2026 Ascent Intelligent Technologies. All Rights Reserved.</p>
+  <a href="../" class="back-link">&larr; Back to Ascent Intelligent Technologies</a>
+</footer>
+
+<script>
+(function () {
+  var slides = [
+    { bar: 'Oversight — the whole agency, live',
+      cap: '<b>Oversight.</b> Who is waiting, who is unassigned and what just came in — across all seven channels, as it happens.' },
+    { bar: 'Conversation — the client, and everything about them',
+      cap: '<b>Conversations.</b> The thread, the call recording, how long the client has waited, and the brand record sitting right beside it.' },
+    { bar: 'Team chat — internal, and never visible to the client',
+      cap: '<b>Team chat.</b> Channels, per-client channels, DMs and threads with mentions, reactions and files — in the same app as the client conversation, not another tab.' },
+    { bar: 'Clients — every brand you serve',
+      cap: '<b>Clients.</b> Each brand with its people, conversations, calls and files, its tags, its open count and the account manager who owns it.' },
+    { bar: 'Reports — volumes and response times',
+      cap: '<b>Reports.</b> Median first response and time to resolve, broken down by channel, client, person or team over any window.' }
+  ];
+
+  var track = document.getElementById('tkSliderTrack');
+  var bar = document.getElementById('tkSliderBar');
+  var caption = document.getElementById('tkSliderCaption');
+  var dotsBox = document.getElementById('tkSliderDots');
+  var root = document.getElementById('tkSlider');
+  if (!track || !bar || !caption || !dotsBox || !root) return;
+
+  var count = track.children.length, index = 0, timer = null, DELAY = 6000;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots = [];
+  for (var i = 0; i < count; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Show screen ' + (n + 1) + ' of ' + count);
+      b.addEventListener('click', function () { go(n); restart(); });
+      dotsBox.appendChild(b); dots.push(b);
+    })(i);
+  }
+  function go(n) {
+    index = (n + count) % count;
+    track.style.transform = 'translateX(' + (-index * 100) + '%)';
+    var s = slides[index] || { bar: '', cap: '' };
+    bar.innerHTML = s.bar; caption.innerHTML = s.cap;
+    for (var i = 0; i < dots.length; i++) dots[i].setAttribute('aria-current', i === index ? 'true' : 'false');
+  }
+  function next() { go(index + 1); }
+  function prev() { go(index - 1); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() { if (!reduced && !timer) timer = setInterval(next, DELAY); }
+  function restart() { stop(); start(); }
+  document.getElementById('tkSliderNext').addEventListener('click', function () { next(); restart(); });
+  document.getElementById('tkSliderPrev').addEventListener('click', function () { prev(); restart(); });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', start);
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { next(); restart(); }
+    if (e.key === 'ArrowLeft') { prev(); restart(); }
+  });
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+    x0 = null; start();
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  go(0); start();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 60 }, color: { value: "#f7931a" }, shape: { type: "circle" },
+    opacity: { value: 0.3 }, size: { value: 2 },
+    line_linked: { enable: true, distance: 150, color: "#f7931a", opacity: 0.2, width: 1 },
+    move: { enable: true, speed: 1 }
+  }
+});
+</script>
+
+</body>
+</html>
